@@ -3,20 +3,18 @@
 #include "subsystem_headers/macros.hpp"
 #include "subsystem_headers/states.hpp"
 
-void macrosLoop(void*){
-    while (true){
-        if (!macroRunning)
-        {
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)){
+void macrosLoop(void*) {
+    while (true) {
+        if (!macroRunning) {
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
                 //macroRunning = true;
                 //macroState = 1;
             }
-            else{
+            else {
                 //macroState = 0;
             }
 
-            switch (macroState)
-            {
+            switch (macroState) {
             case 0:
                 break;
             case 1:

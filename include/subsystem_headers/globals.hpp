@@ -21,7 +21,6 @@ extern pros::Controller controller;
 //INERTIAL MEASUREMENT UNIT
 extern pros::Imu inertialSensor;
 
-//MOTORS
 ////CLAW MOTOR
 extern pros::Motor clawMotor;
 
@@ -40,7 +39,6 @@ extern pros::Motor togglerMotor;
 extern pros::Rotation horizontalRotationSensor;
 extern pros::Rotation verticalRotationSensor;
 
-//LEMLIB
 ////CONTROLLER SETTINGS
 extern lemlib::ControllerSettings lateralController;
 extern lemlib::ControllerSettings angularController;

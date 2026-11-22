@@ -5,16 +5,16 @@
 #include "liblvgl/misc/lv_types.h" 
 #include "liblvgl/widgets/image/lv_image.h"
 
-void display_img_from_c_array(){
-	// create a variable for the c array (image)
+void display_img_from_c_array() {
+	//CREATE A VARIABLE FOR THE C ARRAY (IMAGE)
 	LV_IMAGE_DECLARE(humanoid_robot_image);
 
-	// declare and define the image object
+	//DECLARE AND DEFINE THE IMAGE OBJECTS
 	lv_obj_t* img = lv_image_create(lv_screen_active());
 
-	// set the source data for the image
+	//SET THE SOURCE DATA FOR THE IMAGE
 	lv_image_set_src(img, &humanoid_robot_image);
 
-	//align image
+	//ALIGN IMAGE
 	lv_obj_align(img, LV_ALIGN_CENTER, 0, 0);
 }

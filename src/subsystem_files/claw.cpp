@@ -2,14 +2,10 @@
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/states.hpp"
 
-void clawLoop(void*){
-
-    while (true)
-    {
-        if (!macroRunning)
-        {
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1))
-            {
+void clawLoop(void*) {
+    while (true) {
+        if (!macroRunning) {
+            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
                 if (clawState == 0) {
                     clawState = 2;
                 }
@@ -17,7 +13,7 @@ void clawLoop(void*){
                     clawState = 0;
                 }
             }
-            else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)){
+            else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
                 if (clawState == 1) {
                     clawState = 2;
                 }
@@ -26,8 +22,7 @@ void clawLoop(void*){
                 }
             }
  
-            switch (clawState)
-            {
+            switch (clawState) {
             //TAKE IN CUPS AND PINS: TOGGLE
             case 0:
                 clawMotor.move(MAX_VOLTAGE);
@@ -40,6 +35,7 @@ void clawLoop(void*){
             case 2:
                 clawMotor.move(0);
                 break;
+            //STOP CLAW MOTOR
             default:
                 clawMotor.move(0); 
                 break;  

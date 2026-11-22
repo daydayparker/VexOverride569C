@@ -2,24 +2,20 @@
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/states.hpp"
 
-void togglerLoop(void*){
-    while (true)
-    {
-        if (!macroRunning)
-        {
-            if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP))
-            {
+void togglerLoop(void*) {
+    while (true) {
+        if (!macroRunning) {
+            if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
                 togglerState = 0;
             }
-            else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)){
+            else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_RIGHT)) {
                 togglerState = 1;
             }
-            else{
+            else {
                 togglerState = 2;
             }
             
-            switch (togglerState)
-            {
+            switch (togglerState) {
             //SPIN FORWARDS: HOLD
             case 0:
                 togglerMotor.move(MAX_VOLTAGE);
@@ -32,6 +28,7 @@ void togglerLoop(void*){
             case 2:
                 togglerMotor.move(0);
                 break;
+            //STOP TOGGLER
             default:
                 togglerMotor.move(0); 
                 break;  
