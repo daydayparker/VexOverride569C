@@ -1,7 +1,9 @@
 #include "subsystem_headers/states.hpp"
 
-int clawState = 2;
-int liftState = 2;
+bool inAutonSelection = true;
+int autonState = 1;
 bool macroRunning = false;
 int macroState = 0;
+int clawState = 2;
+int liftState = 2;
 int togglerState = 2;

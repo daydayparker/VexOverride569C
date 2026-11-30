@@ -1,4 +1,5 @@
 #include "main.h"
+#include "pros/rtos.hpp"
 #include "subsystem_headers/autons.hpp"
 #include "subsystem_headers/claw.hpp"
 #include "subsystem_headers/constants.hpp"
@@ -6,11 +7,12 @@
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/image.hpp"
 #include "subsystem_headers/lift.hpp"
+#include "subsystem_headers/states.hpp"
 #include "subsystem_headers/toggler.hpp"
 
 //TO-DO LIST
 /*
-AUTON SELECTOR
+AUTON SELECTOR: STATE FOR WHEN IN AUTON SELECTION
 FIGURE OUT WHAT EXTERN KEYWORD DOES
 FIX MACROS SETUP WHERE THEY CAN BE CANCELLED
 GIFS
@@ -19,9 +21,7 @@ IMAGES THROUGH AN SD CARD
 */
 
 void initialize() {
-	display_img_from_c_array();
-	
-	controller.print(0, 0, "By: %s", "daydayparker");
+	display_img_from_c_array();	
 
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	clawMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -39,14 +39,40 @@ void disabled() {
 }
 
 void competition_initialize() {
-	
+	pros::Task autonSelectionTask(autonSelectionLoop);
 }
 
 void autonomous() {
-	testAuton();
+	inAutonSelection = false;
+
+	switch (autonState) {
+		case 1:
+			mLClose();
+			break;
+		case 2:
+			mLFar();
+			break;
+		case 3:
+			nonMLClose();
+			break;
+		case 4:
+			nonMLFar();
+			break;
+		case 5:
+			skillsAuton();
+			break;
+		case 6:
+			testAuton();
+			break;
+		default:
+			testAuton();
+			break;
+	}
 }
 
 void opcontrol() {
+	controller.print(0, 0, "By: %s", "daydayparker");
+
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	
 	pros::Task clawTask(clawLoop);

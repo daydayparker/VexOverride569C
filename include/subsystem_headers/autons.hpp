@@ -7,5 +7,6 @@ void nonMLClose();
 void nonMLFar();
 void skillsAuton();
 void testAuton();
+void autonSelectionLoop(void*);
 
 #endif

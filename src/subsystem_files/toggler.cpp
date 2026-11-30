@@ -37,5 +37,4 @@ void togglerLoop(void*) {
 
         pros::delay(LOOP_DURATION);
     }
-
 }
