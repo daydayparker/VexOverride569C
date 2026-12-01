@@ -41,24 +41,6 @@ void testAuton() {
 
 void autonSelectionLoop(void*) {
     while (true) {
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_LEFT)) {
-            if (autonState >= AMOUNT_OF_AUTONS) {
-                autonState = 1;
-            }
-            else {
-                autonState++;
-            }
-        }
-
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            if (autonState <= 1) {
-                autonState = 6;
-            }
-            else {
-                autonState--;
-            }
-        }
-
         switch (autonState) {
             case 1:
 	            controller.print(0, 0, "%i: MLClose", autonState);

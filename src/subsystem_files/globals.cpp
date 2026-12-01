@@ -11,7 +11,7 @@ pros::Imu inertialSensor(19);
 //CLAW MOTOR
 pros::Motor clawMotor(
     16,
-    pros::v5::MotorGears::blue,
+    pros::v5::MotorGears::green,
     pros::v5::MotorUnits::degrees
 );
 
@@ -57,34 +57,34 @@ pros::Rotation horizontalRotationSensor(-20);
 pros::Rotation verticalRotationSensor(10);
 
 //CONTROLLER SETTINGS
-lemlib::ControllerSettings lateralController(16, // proportional gain (kP)
-                                              0, // integral gain (kI)
-                                              160, // derivative gain (kD)
-                                              0, // anti windup
-                                              0, // small error range, in inches
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in inches
-                                              0, // large error range timeout, in milliseconds
-                                              0 // maximum acceleration (slew)
+lemlib::ControllerSettings lateralController(16,
+                                              0,
+                                              160,
+                                              0,
+                                              0,
+                                              0,
+                                              0,
+                                              0,
+                                              0
 );
-lemlib::ControllerSettings angularController(3, // proportional gain (kP) //1.5
-                                              0, // integral gain (kI)
-                                              20, // derivative gain (kD) //10
-                                              0, // anti windup
-                                              0, // small error range, in degrees
-                                              0, // small error range timeout, in milliseconds
-                                              0, // large error range, in degrees
-                                              0, // large error range timeout, in milliseconds
-                                              0 // maximum acceleration (slew)
+lemlib::ControllerSettings angularController(3,
+                                              0,
+                                              20,
+                                              0,
+                                              0,
+                                              0,
+                                              0,
+                                              0,
+                                              0
 );
 
 //DRIVETRAIN
 lemlib::Drivetrain drivetrain(&leftDriveMotorGroup,
-                              &rightDriveMotorGroup, // right motor group
-                              TRACK_WIDTH, // 10 inch track width
-                              lemlib::Omniwheel::NEW_325, // using new 4" omnis
-                              DRIVETRAIN_RPM, // drivetrain rpm is 360
-                              2 // horizontal drift is 2 (for now)
+                              &rightDriveMotorGroup,
+                              TRACK_WIDTH,
+                              lemlib::Omniwheel::NEW_325,
+                              DRIVETRAIN_RPM,
+                              2
 );
 
 //TRACKING WHEELS
@@ -106,13 +106,13 @@ lemlib::OdomSensors sensors(&verticalTrackingWheel,
 );
 
 //EXPO DRIVE CURVES
-lemlib::ExpoDriveCurve throttleCurve(3, // joystick deadband out of 127
-                                     10, // minimum output where drivetrain will move out of 127
-                                     1.019 // expo curve gain
+lemlib::ExpoDriveCurve throttleCurve(3,
+                                     10,
+                                     1.019
 );
-lemlib::ExpoDriveCurve steerCurve(3, // joystick deadband out of 127
-                                  10, // minimum output where drivetrain will move out of 127
-                                  1.019 // expo curve gain
+lemlib::ExpoDriveCurve steerCurve(3,
+                                  10,
+                                  1.019
 );
 
 //CHASSIS
