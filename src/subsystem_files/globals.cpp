@@ -27,12 +27,12 @@ pros::MotorGroup allDriveMotorGroup(
     pros::v5::MotorUnits::degrees
 );
 pros::MotorGroup leftDriveMotorGroup(
-    {-12, -15}, 
+    {12, 15}, 
     pros::v5::MotorGears::blue, 
     pros::v5::MotorUnits::degrees
 );
 pros::MotorGroup rightDriveMotorGroup(
-    {11, 13}, 
+    {-11, -13}, 
     pros::v5::MotorGears::blue, 
     pros::v5::MotorUnits::degrees
 );
