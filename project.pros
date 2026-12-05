@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Testing",
+    "project_name": "HenryDrive",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -652,7 +652,7 @@
       }
     },
     "upload_options": {
-      "description": "JulietProgram",
+      "description": "A program for John.",
       "icon": "pizza",
       "slot": 1
     },
