@@ -1,4 +1,9 @@
 #include "subsystem_headers/autons.hpp"
+#include "liblvgl/core/lv_obj_pos.h"
+#include "liblvgl/display/lv_display.h"
+#include "liblvgl/misc/lv_area.h"
+#include "liblvgl/misc/lv_types.h"
+#include "liblvgl/widgets/label/lv_label.h"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/states.hpp"
@@ -76,20 +81,21 @@ void autonSelectionLoop(void*) {
 }
 
 void createAutonSelection(){
-    //
+    /*
+    //BRAIN SCREEN DIMENSIONS: 480 x 272
+    //BRAIN SCREEN DIMENSIONS (USABLE): 480 x 240
+    */ 
+    
     lv_obj_t * incrementButton = lv_button_create(lv_screen_active());
     lv_obj_set_size(incrementButton, 100, 100);            // Width: 150px, Height: 50px
-    lv_obj_align(incrementButton, LV_ALIGN_CENTER, -90, 0);  // Shift 90px left of center
+    lv_obj_align(incrementButton, LV_ALIGN_CENTER, 190 , -70);  // Shift 90px left of center
+    lv_obj_add_event_cb(incrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
 
     lv_obj_t * decrementButton = lv_button_create(lv_screen_active());
     lv_obj_set_size(decrementButton, 100, 100);               // Width: 150px, Height: 50px
-    lv_obj_align(decrementButton, LV_ALIGN_CENTER, 90, 0);  // Shift 90px left of center
+    lv_obj_align(decrementButton, LV_ALIGN_CENTER, -190, -70);  // Shift 90px left of center
+    lv_obj_add_event_cb(decrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)0);
 
-    // 2. Attach the click callback (passing '1' as custom user data)
-    lv_obj_add_event_cb(incrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
-    lv_obj_add_event_cb(decrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
-
-    // 3. Add a text label inside the button
     lv_obj_t * incrementLabel = lv_label_create(incrementButton);
     lv_label_set_text(incrementLabel, "->");
     lv_obj_center(incrementLabel);
@@ -97,6 +103,11 @@ void createAutonSelection(){
     lv_obj_t * decrementLabel = lv_label_create(decrementButton);
     lv_label_set_text(decrementLabel, "<-");
     lv_obj_center(decrementLabel);
+
+    lv_obj_t * autonNameLabel = lv_label_create(lv_screen_active());
+    lv_label_set_text(autonNameLabel, "Close Match Loader Auton");
+    lv_obj_set_size(autonNameLabel, 280, 100);
+    lv_obj_align(autonNameLabel, LV_ALIGN_CENTER, 0, -70);
 }
 
 static void btn_event_cb(lv_event_t * e) {
@@ -104,12 +115,32 @@ static void btn_event_cb(lv_event_t * e) {
     
     // Check if the button was pressed and released
     if (code == LV_EVENT_CLICKED) {
-        // Retrieve the custom ID or data passed to the button (optional)
+        //RETRIEVE ID
         int id = (int)(intptr_t)lv_event_get_user_data(e);
-        autonState= id;
+        bool isIncrementing = static_cast<bool>(id);
 
-        // Cast void* to lv_obj_t* to fix the red squiggle
+        //INCREMENT OR DECREMENT autonState
+        if (isIncrementing) {
+            if (autonState < AMOUNT_OF_AUTONS) {
+                autonState++;
+            }
+            else {
+                autonState = 1;
+            }
+        }
+        else { 
+            if (autonState > 1) {
+                autonState--;
+            }
+            else {
+                autonState = AMOUNT_OF_AUTONS;
+            }
+        }
+
+        // CAST void* TO lv_obj_t* TO FIX ERROR
         lv_obj_t * btn = (lv_obj_t *)lv_event_get_target(e);
+
+        //SET BUTTON COLOR TO GREEN WHEN CLICKED
         //lv_obj_set_style_bg_color(btn, lv_palette_main(LV_PALETTE_GREEN), 0);
     }
 }
