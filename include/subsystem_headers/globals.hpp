@@ -33,7 +33,7 @@ extern pros::MotorGroup rightDriveMotorGroup;
 extern pros::MotorGroup liftMotorGroup;
 
 ////TOGGLER MOTOR
-extern pros::Motor togglerMotor;
+extern pros::MotorGroup togglerMotorGroup;
 
 //ROTATION SENSORS
 extern pros::Rotation horizontalRotationSensor;

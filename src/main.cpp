@@ -58,11 +58,11 @@ void initialize() {
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	clawMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	liftMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	togglerMotor.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+	togglerMotorGroup.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
 
 	clawMotor.tare_position();
 	liftMotorGroup.tare_position_all();
-	togglerMotor.tare_position();
+	togglerMotorGroup.tare_position();
 	chassis.calibrate();
 }
 

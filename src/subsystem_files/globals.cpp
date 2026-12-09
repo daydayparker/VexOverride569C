@@ -1,5 +1,6 @@
 #include "subsystem_headers/globals.hpp"
 #include "pros/abstract_motor.hpp"
+#include "pros/motor_group.hpp"
 #include "pros/motors.hpp"
 
 //CONTROLLER
@@ -22,17 +23,17 @@ pros::Motor clawMotor(
 {FRONT, BACK}
 */
 pros::MotorGroup allDriveMotorGroup(
-    {-12, -15, 11, 13}, 
+    {-11, -13, 12, 15}, 
     pros::v5::MotorGears::blue, 
     pros::v5::MotorUnits::degrees
 );
 pros::MotorGroup leftDriveMotorGroup(
-    {12, 15}, 
+    {-11, -13}, 
     pros::v5::MotorGears::blue, 
     pros::v5::MotorUnits::degrees
 );
 pros::MotorGroup rightDriveMotorGroup(
-    {-11, -13}, 
+    {12, 15}, 
     pros::v5::MotorGears::blue, 
     pros::v5::MotorUnits::degrees
 );
@@ -46,8 +47,8 @@ pros::MotorGroup liftMotorGroup(
 );
 
 //TOGGLER MOTOR
-pros::Motor togglerMotor(
-    1,
+pros::MotorGroup togglerMotorGroup(
+    {1, -3},
     pros::v5::MotorGears::blue,
     pros::v5::MotorUnits::degrees
 );
