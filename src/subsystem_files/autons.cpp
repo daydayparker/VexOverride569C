@@ -76,18 +76,27 @@ void autonSelectionLoop(void*) {
 }
 
 void createAutonSelection(){
-    // 1. Create the button on the active screen
-    lv_obj_t * btn1 = lv_button_create(lv_screen_active());
-    lv_obj_set_size(btn1, 150, 50);               // Width: 150px, Height: 50px
-    lv_obj_align(btn1, LV_ALIGN_CENTER, -90, 0);  // Shift 90px left of center
+    //
+    lv_obj_t * incrementButton = lv_button_create(lv_screen_active());
+    lv_obj_set_size(incrementButton, 100, 100);            // Width: 150px, Height: 50px
+    lv_obj_align(incrementButton, LV_ALIGN_CENTER, -90, 0);  // Shift 90px left of center
+
+    lv_obj_t * decrementButton = lv_button_create(lv_screen_active());
+    lv_obj_set_size(decrementButton, 100, 100);               // Width: 150px, Height: 50px
+    lv_obj_align(decrementButton, LV_ALIGN_CENTER, 90, 0);  // Shift 90px left of center
 
     // 2. Attach the click callback (passing '1' as custom user data)
-    lv_obj_add_event_cb(btn1, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
+    lv_obj_add_event_cb(incrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
+    lv_obj_add_event_cb(decrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
 
     // 3. Add a text label inside the button
-    lv_obj_t * label1 = lv_label_create(btn1);
-    lv_label_set_text(label1, "Red Left");
-    lv_obj_center(label1);
+    lv_obj_t * incrementLabel = lv_label_create(incrementButton);
+    lv_label_set_text(incrementLabel, "->");
+    lv_obj_center(incrementLabel);
+
+    lv_obj_t * decrementLabel = lv_label_create(decrementButton);
+    lv_label_set_text(decrementLabel, "<-");
+    lv_obj_center(decrementLabel);
 }
 
 static void btn_event_cb(lv_event_t * e) {
@@ -101,6 +110,6 @@ static void btn_event_cb(lv_event_t * e) {
 
         // Cast void* to lv_obj_t* to fix the red squiggle
         lv_obj_t * btn = (lv_obj_t *)lv_event_get_target(e);
-        lv_obj_set_style_bg_color(btn, lv_palette_main(LV_PALETTE_GREEN), 0);
+        //lv_obj_set_style_bg_color(btn, lv_palette_main(LV_PALETTE_GREEN), 0);
     }
 }
