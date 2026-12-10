@@ -55,7 +55,7 @@ pros::MotorGroup togglerMotorGroup(
 
 //ROTATION SENSORS
 pros::Rotation horizontalRotationSensor(-20);
-pros::Rotation verticalRotationSensor(10);
+pros::Rotation verticalRotationSensor(5);
 
 //CONTROLLER SETTINGS
 lemlib::ControllerSettings lateralController(16,
@@ -70,7 +70,7 @@ lemlib::ControllerSettings lateralController(16,
 );
 lemlib::ControllerSettings angularController(3,
                                               0,
-                                              20,
+                                              22, //20
                                               0,
                                               0,
                                               0,

@@ -1,4 +1,5 @@
 #include "main.h"
+#include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "subsystem_headers/autons.hpp"
 #include "subsystem_headers/claw.hpp"
@@ -26,7 +27,7 @@ void initialize() {
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	clawMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	liftMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	togglerMotorGroup.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
+	togglerMotorGroup.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 
 	clawMotor.tare_position();
 	liftMotorGroup.tare_position_all();

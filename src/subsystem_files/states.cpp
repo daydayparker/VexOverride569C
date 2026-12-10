@@ -1,7 +1,7 @@
 #include "subsystem_headers/states.hpp"
 
 bool inAutonSelection = true;
-int autonState = 1;
+int autonState = 3; //1
 bool macroRunning = false;
 int macroState = 0;
 int clawState = 2;

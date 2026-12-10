@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "AutonSelecTest",
+    "project_name": "Henry Drive",
     "target": "v5",
     "templates": {
       "LemLib": {
@@ -652,7 +652,7 @@
       }
     },
     "upload_options": {
-      "description": "Testing the auton selector.",
+      "description": "This is the drive code for Henry (who is the driver)! :D",
       "icon": "pizza",
       "slot": 1
     },
