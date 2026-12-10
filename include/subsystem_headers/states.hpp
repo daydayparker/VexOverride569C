@@ -1,7 +1,6 @@
 #ifndef STATES
 #define STATES
 
-extern bool inAutonSelection;
 extern int autonState;
 extern bool macroRunning;
 extern int macroState;

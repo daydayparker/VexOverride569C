@@ -1,7 +1,7 @@
 {
   "py/object": "pros.conductor.project.Project",
   "py/state": {
-    "project_name": "Henry Drive",
+    "project_name": "HenryDrive",
     "target": "v5",
     "templates": {
       "LemLib": {

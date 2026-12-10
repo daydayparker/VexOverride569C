@@ -1,11 +1,13 @@
 #include "main.h"
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
+#include "subsystem_headers/auton_selector.hpp"
 #include "subsystem_headers/autons.hpp"
 #include "subsystem_headers/claw.hpp"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/drive.hpp"
 #include "subsystem_headers/globals.hpp"
+#include "subsystem_headers/image.hpp"
 #include "subsystem_headers/lift.hpp"
 #include "subsystem_headers/states.hpp"
 #include "subsystem_headers/toggler.hpp"
@@ -40,24 +42,22 @@ void disabled() {
 }
 
 void competition_initialize() {
-	pros::Task autonSelectionTask(autonSelectionLoop);
+
 }
 
 void autonomous() {
-	inAutonSelection = false;
-
 	switch (autonState) {
 		case 1:
-			mLClose();
+			closeML();
 			break;
 		case 2:
-			mLFar();
+			closeNotML();
 			break;
 		case 3:
-			nonMLClose();
+			farML();
 			break;
 		case 4:
-			nonMLFar();
+			farNotML();
 			break;
 		case 5:
 			skillsAuton();
@@ -73,6 +73,7 @@ void autonomous() {
 
 void opcontrol() {
 	controller.print(0, 0, "By: %s", "daydayparker");
+	//display_img_from_c_array();
 
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	
