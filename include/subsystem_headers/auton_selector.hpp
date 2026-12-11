@@ -4,6 +4,8 @@
 #include "liblvgl/misc/lv_color.h"
 #include "liblvgl/misc/lv_types.h"
 
+const int AMOUNT_OF_AUTONS = 6;
+const int CONTROLLER_PRINT_DELAY = 100;
 const lv_color_t AUTON_NAME_COLOR = lv_color_hex(0xFF00FF);
 const lv_color_t BUTTON_COLOR = lv_color_hex(0xFF0000);
 

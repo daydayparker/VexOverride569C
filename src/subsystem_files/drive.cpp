@@ -9,13 +9,6 @@ void setDriveByDriver() {
     int leftJoystickValue = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
     int rightJoystickValue = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
 
-    if (abs(leftJoystickValue) < ANALOG_DEAD_ZONE) {
-        leftJoystickValue = 0;
-    }
-    if (abs(rightJoystickValue) < ANALOG_DEAD_ZONE) {
-        rightJoystickValue = 0;
-    }
-
     chassis.tank(leftJoystickValue, rightJoystickValue);
 }
 
@@ -34,5 +27,7 @@ void translate(float displacement, int timeout){
     float targetX = pose.x + displacement * std::cos(angleInRadians);
     float targetY = pose.y + displacement * std::sin(angleInRadians);
 
-    chassis.moveToPoint(targetX, targetY, timeout);
+    controller.print(0, 0, "(%f, %f)", targetX, targetY);
+
+    chassis.moveToPose(targetX, targetY, pose.theta, timeout);
 }

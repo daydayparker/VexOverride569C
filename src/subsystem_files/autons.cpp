@@ -49,5 +49,5 @@ void testAuton() {
     chassis.setPose(0, 0, 0);
 
     //MOVE FORWARDS
-    translate(10, 1000);
+    translate(12, 1000);
 }

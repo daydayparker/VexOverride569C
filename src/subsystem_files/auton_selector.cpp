@@ -1,4 +1,5 @@
 #include "subsystem_headers/auton_selector.hpp"
+#include "pros/rtos.hpp"
 #include "subsystem_headers/autons.hpp"
 #include "liblvgl/font/lv_symbol_def.h"
 #include "subsystem_headers/constants.hpp"
@@ -68,7 +69,9 @@ void createAutonSelection(){
 }
 
 void printAutonNameOnController(int autonState){
-        //controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
+        controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
+
+        pros::delay(CONTROLLER_PRINT_DELAY);
 
         switch (autonState) {
             case 1:

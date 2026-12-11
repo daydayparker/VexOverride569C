@@ -120,5 +120,7 @@ lemlib::ExpoDriveCurve steerCurve(3,
 lemlib::Chassis chassis(drivetrain,
                         lateralController,
                         angularController,
-                        sensors
+                        sensors,
+                        &throttleCurve,
+                        &steerCurve
 );

@@ -47,11 +47,15 @@ void competition_initialize() {
 
 void autonomous() {
 	runAuton(autonState);
+
+	pros::delay(CONTROLLER_PRINT_DELAY);
+	controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
+	pros::delay(CONTROLLER_PRINT_DELAY);
+	controller.print(0, 0, "By: %s", "daydayparker");
+
 }
 
 void opcontrol() {
-	//controller.print(0, 0, "By: %s", "daydayparker");
-
 	PrintConfiguration horizontalRotationSensorConfiguration = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
 
     //pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
