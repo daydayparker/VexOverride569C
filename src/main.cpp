@@ -74,10 +74,9 @@ void autonomous() {
 void opcontrol() {
 	//controller.print(0, 0, "By: %s", "daydayparker");
 
-	PrintConfig hrsConfig = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
-	PrintConfig vrsConfig = {1, "VRS: %d", []() { return verticalRotationSensor.get_position(); }};
+	PrintConfiguration horizontalRotationSensorConfiguration = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
 
-    pros::Task printHrsTask(printValue, &hrsConfig);
+    pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
 
 	//display_img_from_c_array();
 
