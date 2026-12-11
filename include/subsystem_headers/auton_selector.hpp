@@ -13,7 +13,10 @@ extern lv_obj_t * incrementLabel;
 extern lv_obj_t * decrementLabel;
 extern lv_obj_t * autonNameLabel;
 
+void changeAutonState(bool isIncrementing);
 void createAutonSelection();
+void printAutonNameOnController(int autonState);
+void runAuton(int autonState);
 static void btn_event_cb(lv_event_t * e);
 
 #endif

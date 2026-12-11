@@ -1,4 +1,5 @@
 #include "subsystem_headers/auton_selector.hpp"
+#include "subsystem_headers/autons.hpp"
 #include "liblvgl/font/lv_symbol_def.h"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/globals.hpp"
@@ -17,6 +18,25 @@ lv_obj_t * decrementButton = lv_button_create(lv_screen_active());
 lv_obj_t * incrementLabel = lv_label_create(incrementButton);
 lv_obj_t * decrementLabel = lv_label_create(decrementButton);
 lv_obj_t * autonNameLabel = lv_label_create(lv_screen_active());
+
+void changeAutonState(bool isIncrementing){
+        if (isIncrementing) {
+            if (autonState < AMOUNT_OF_AUTONS) {
+                autonState++;
+            }
+            else {
+                autonState = 1;
+            }
+        }
+        else { 
+            if (autonState > 1) {
+                autonState--;
+            }
+            else {
+                autonState = AMOUNT_OF_AUTONS;
+            }
+        }
+}
 
 void createAutonSelection(){
     /*
@@ -47,32 +67,8 @@ void createAutonSelection(){
     lv_obj_set_style_bg_color(autonNameLabel, BUTTON_COLOR, 0);
 }
 
-static void btn_event_cb(lv_event_t * e) {
-    lv_event_code_t code = lv_event_get_code(e);
-    
-    // Check if the button was pressed and released
-    if (code == LV_EVENT_CLICKED) {
-        //RETRIEVE ID
-        int id = (int)(intptr_t)lv_event_get_user_data(e);
-        bool isIncrementing = static_cast<bool>(id);
-
-        //INCREMENT OR DECREMENT autonState
-        if (isIncrementing) {
-            if (autonState < AMOUNT_OF_AUTONS) {
-                autonState++;
-            }
-            else {
-                autonState = 1;
-            }
-        }
-        else { 
-            if (autonState > 1) {
-                autonState--;
-            }
-            else {
-                autonState = AMOUNT_OF_AUTONS;
-            }
-        }
+void printAutonNameOnController(int autonState){
+        //controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
 
         switch (autonState) {
             case 1:
@@ -104,6 +100,44 @@ static void btn_event_cb(lv_event_t * e) {
 	            controller.print(0, 0, "%i: TestAuton", autonState);
                 break;
         }
+
+}
+
+void runAuton(int autonState){
+	switch (autonState) {
+		case 1:
+			closeML();
+			break;
+		case 2:
+			closeNotML();
+			break;
+		case 3:
+			farML();
+			break;
+		case 4:
+			farNotML();
+			break;
+		case 5:
+			skillsAuton();
+			break;
+		case 6:
+			testAuton();
+			break;
+		default:
+			testAuton();
+			break;
+	}
+}
+
+static void btn_event_cb(lv_event_t * e) {
+    lv_event_code_t code = lv_event_get_code(e);
+    
+    if (code == LV_EVENT_CLICKED) {
+        int id = (int)(intptr_t)lv_event_get_user_data(e);
+        bool isIncrementing = static_cast<bool>(id);
+         
+        changeAutonState(isIncrementing);
+        printAutonNameOnController(autonState);
 
         // CAST void* TO lv_obj_t* TO FIX ERROR
         lv_obj_t * btn = (lv_obj_t *)lv_event_get_target(e);

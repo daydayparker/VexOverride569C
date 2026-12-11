@@ -13,6 +13,6 @@ struct PrintConfiguration {
     std::function<int()> getValue;
 };
 
-void printValue(void*);
+void printValue(PrintConfiguration * configuration);
 
 #endif

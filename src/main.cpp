@@ -2,12 +2,11 @@
 #include "pros/motors.h"
 #include "pros/rtos.hpp"
 #include "subsystem_headers/auton_selector.hpp"
-#include "subsystem_headers/autons.hpp"
 #include "subsystem_headers/claw.hpp"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/drive.hpp"
 #include "subsystem_headers/globals.hpp"
-//#include "subsystem_headers/image.hpp"
+#include "subsystem_headers/image.hpp"
 #include "subsystem_headers/lift.hpp"
 #include "subsystem_headers/states.hpp"
 #include "subsystem_headers/testing.hpp"
@@ -20,10 +19,11 @@ FIX MACROS SETUP WHERE THEY CAN BE CANCELLED
 GIFS
 IMAGES THROUGH AN SD CARD
 NON-HARDCODED IMAGE FUNCTION
-TESTING PRINT FUNCTION THAT CAN TAKE ANY INPUT
+PRINT ANY VALUE FUNCTION
 */
 
 void initialize() {
+	controller.print(0, 0, "%i: CloseML", autonState);
 	createAutonSelection();
 	
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
@@ -46,29 +46,7 @@ void competition_initialize() {
 }
 
 void autonomous() {
-	switch (autonState) {
-		case 1:
-			closeML();
-			break;
-		case 2:
-			closeNotML();
-			break;
-		case 3:
-			farML();
-			break;
-		case 4:
-			farNotML();
-			break;
-		case 5:
-			skillsAuton();
-			break;
-		case 6:
-			testAuton();
-			break;
-		default:
-			testAuton();
-			break;
-	}
+	runAuton(autonState);
 }
 
 void opcontrol() {
@@ -76,9 +54,9 @@ void opcontrol() {
 
 	PrintConfiguration horizontalRotationSensorConfiguration = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
 
-    pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
+    //pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
 
-	//display_img_from_c_array();
+	display_img_from_c_array();
 
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	

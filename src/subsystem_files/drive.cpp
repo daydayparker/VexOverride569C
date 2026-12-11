@@ -30,7 +30,7 @@ void translate(float displacement, int timeout){
         parameters = {.forwards = false};
     }
 
-    float angleInRadians = pose.theta * M_PI / 180.0;
+    float angleInRadians = pose.theta * M_PI / 180.0 + M_PI / 2.0;
     float targetX = pose.x + displacement * std::cos(angleInRadians);
     float targetY = pose.y + displacement * std::sin(angleInRadians);
 

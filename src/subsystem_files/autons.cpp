@@ -1,5 +1,6 @@
 #include "subsystem_headers/autons.hpp"
 #include "subsystem_headers/constants.hpp"
+#include "subsystem_headers/drive.hpp"
 #include "subsystem_headers/globals.hpp"
 #include "lemlib/chassis/chassis.hpp"
 #include "pros/rtos.hpp"
@@ -44,5 +45,9 @@ void skillsAuton() {
 }
 
 void testAuton() {
+    //SET ORIGIN OF CHASSIS
+    chassis.setPose(0, 0, 0);
 
+    //MOVE FORWARDS
+    translate(10, 1000);
 }
