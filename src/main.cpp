@@ -7,14 +7,15 @@
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/drive.hpp"
 #include "subsystem_headers/globals.hpp"
-#include "subsystem_headers/image.hpp"
+//#include "subsystem_headers/image.hpp"
 #include "subsystem_headers/lift.hpp"
 #include "subsystem_headers/states.hpp"
+#include "subsystem_headers/testing.hpp"
 #include "subsystem_headers/toggler.hpp"
 
 //TO-DO LIST
 /*
-FIGURE OUT WHAT EXTERN KEYWORD DOES
+ASK HENRY WHAT DEADZONE HE WANTS
 FIX MACROS SETUP WHERE THEY CAN BE CANCELLED
 GIFS
 IMAGES THROUGH AN SD CARD
@@ -71,7 +72,13 @@ void autonomous() {
 }
 
 void opcontrol() {
-	controller.print(0, 0, "By: %s", "daydayparker");
+	//controller.print(0, 0, "By: %s", "daydayparker");
+
+	PrintConfig hrsConfig = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
+	PrintConfig vrsConfig = {1, "VRS: %d", []() { return verticalRotationSensor.get_position(); }};
+
+    pros::Task printHrsTask(printValue, &hrsConfig);
+
 	//display_img_from_c_array();
 
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);

@@ -1,8 +1,9 @@
 #ifndef TESTING
 #define TESTING
 
-void horizontalRotationSensorValueLoop(void*);
-void inertialSensorValueLoop(void*);
-void verticalRotationSensorValueLoop(void*);
+const int timeMultiplierBlank = 1;
+const int timeMultiplierNotBlank = 9;
+
+void printValue(void*);
 
 #endif

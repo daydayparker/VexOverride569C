@@ -1,31 +1,25 @@
+#include <functional>
+#include <string>
 #include "pros/rtos.hpp"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/testing.hpp"
 
-void horizontalRotationSensorValueLoop(void*) {
-    while (true) {
-	    controller.print(0, 0, "HRS: %d", horizontalRotationSensor.get_position());
-        pros::delay(10 * LOOP_DURATION);
-	    controller.print(0, 0, "");
-		pros::delay(10 * LOOP_DURATION);
-    }
-}
+struct PrintConfiguration {
+    int line;
+    std::string format;
+    std::function<int()> getValue; // Fetches the live value every loop
+};
 
-void inertialSensorValueLoop(void*) {
-    while (true) {
-	    controller.print(0, 0, "IMU: %d", inertialSensor.get_rotation());
-        pros::delay(10 * LOOP_DURATION);
-	    controller.print(0, 0, "");
-		pros::delay(10 * LOOP_DURATION);
-    }
-}
+void printValue(void* param) {
+    // Cast the void* back to your struct
+    PrintConfiguration* configuration = static_cast<PrintConfiguration*>(param);
 
-void verticalRotationSensorValueLoop(void*) {
     while (true) {
-	    controller.print(0, 0, "VRS: %d", verticalRotationSensor.get_position());
-		pros::delay(10 * LOOP_DURATION);
-	    controller.print(0, 0, "");
-		pros::delay(10 * LOOP_DURATION);
+        controller.print(configuration->line, 0, configuration->format.c_str(), configuration->getValue());
+        pros::delay(timeMultiplierNotBlank * LOOP_DURATION);
+        
+        controller.print(configuration->line, 0, "                    "); 
+        pros::delay(timeMultiplierBlank * LOOP_DURATION);
     }
 }
