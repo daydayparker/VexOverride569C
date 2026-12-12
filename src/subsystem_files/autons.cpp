@@ -27,13 +27,18 @@ void closeNotML() {
     chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000, {}, false);
 
     //MOVE TO GOAL
-    translate(18.15, 1000, {.maxSpeed = 0.33 * MAX_VOLTAGE}, false); // 18 
+    translate(18.4, 1000, {.maxSpeed = 0.33 * MAX_VOLTAGE}, false); // 18 
     chassis.waitUntilDone();
 
     //SCORE ON GOAL
     liftMotorGroup.move_absolute(0, 0.5 * MAX_VOLTAGE);
-    pros:pros::delay(500);
+    pros::delay(500);
     clawMotor.move(MAX_VOLTAGE);
+    pros::delay(150);
+    clawMotor.move(0);
+
+    translate(-3, 1000, {.maxSpeed = 0.33 * MAX_VOLTAGE}, false); // 18 
+    //chassis.turnToHeading(1000000, 1); FOR EXAMPLE
 }
 
 
