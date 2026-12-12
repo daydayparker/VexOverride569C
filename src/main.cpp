@@ -23,8 +23,8 @@ PRINT ANY VALUE FUNCTION
 */
 
 void initialize() {
-	controller.print(0, 0, "%i: CloseML", autonState);
 	createAutonSelection();
+	setAutonNameOnController();
 	
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	clawMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
@@ -46,7 +46,7 @@ void competition_initialize() {
 }
 
 void autonomous() {
-	runAuton(autonState);
+	runAuton();
 
 	pros::delay(CONTROLLER_PRINT_DELAY);
 	controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);

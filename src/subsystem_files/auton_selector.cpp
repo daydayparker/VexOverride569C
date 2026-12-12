@@ -1,13 +1,13 @@
 #include "subsystem_headers/auton_selector.hpp"
-#include "pros/rtos.hpp"
 #include "subsystem_headers/autons.hpp"
-#include "liblvgl/font/lv_symbol_def.h"
+#include "pros/rtos.hpp"
 #include "subsystem_headers/constants.hpp"
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/states.hpp"
 #include "liblvgl/core/lv_obj_event.h"
 #include "liblvgl/core/lv_obj_pos.h"
 #include "liblvgl/display/lv_display.h"
+#include "liblvgl/font/lv_symbol_def.h"
 #include "liblvgl/misc/lv_area.h"
 #include "liblvgl/misc/lv_types.h"
 #include "liblvgl/misc/lv_event.h"
@@ -19,6 +19,9 @@ lv_obj_t * decrementButton = lv_button_create(lv_screen_active());
 lv_obj_t * incrementLabel = lv_label_create(incrementButton);
 lv_obj_t * decrementLabel = lv_label_create(decrementButton);
 lv_obj_t * autonNameLabel = lv_label_create(lv_screen_active());
+
+std::string autonNameForBrain = "Test Auton";
+std::string autonNameForController = "TestAuton";
 
 void changeAutonState(bool isIncrementing){
         if (isIncrementing) {
@@ -40,11 +43,6 @@ void changeAutonState(bool isIncrementing){
 }
 
 void createAutonSelection(){
-    /*
-    //BRAIN SCREEN DIMENSIONS: 480 x 272
-    //BRAIN SCREEN DIMENSIONS (USABLE): 480 x 240
-    */ 
-    
     lv_obj_set_size(incrementButton, 100, 240);
     lv_obj_align(incrementButton, LV_ALIGN_CENTER, 190 , 0);
     lv_obj_add_event_cb(incrementButton, btn_event_cb, LV_EVENT_CLICKED, (void*)1);
@@ -62,51 +60,79 @@ void createAutonSelection(){
     lv_label_set_text(decrementLabel, LV_SYMBOL_LEFT);
     lv_obj_center(decrementLabel);
 
-    lv_label_set_text(autonNameLabel, "Close Match Loader Auton");
+    getAutonNameForBrain();
+    lv_label_set_text(autonNameLabel, autonNameForBrain.c_str());
     lv_obj_set_size(autonNameLabel, 280, 100);
     lv_obj_align(autonNameLabel, LV_ALIGN_CENTER, 0, -70);
     lv_obj_set_style_bg_color(autonNameLabel, BUTTON_COLOR, 0);
 }
 
-void printAutonNameOnController(int autonState){
-        controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
-
-        pros::delay(CONTROLLER_PRINT_DELAY);
-
-        switch (autonState) {
+void getAutonNameForBrain(){
+    switch (autonState) {
             case 1:
-            //FORMAT NAMES
-	            controller.print(0, 0, "%i: CloseML", autonState);
-                lv_label_set_text(autonNameLabel, "Close Match Loader Auton");
+                autonNameForBrain = "Close Match Loader Auton";
                 break;
             case 2:
-	            controller.print(0, 0, "%i: CloseNotML", autonState);
-                lv_label_set_text(autonNameLabel, "Close Not Match Loader Auton");
+                autonNameForBrain = "Close Not Match Loader Auton";
                 break;
             case 3:
-	            controller.print(0, 0, "%i: FarML", autonState);
-                lv_label_set_text(autonNameLabel, "Far Match Loader Auton");
+                autonNameForBrain = "Far Match Loader Auton";
                 break;
             case 4:
-	            controller.print(0, 0, "%i: FarNotML", autonState);
-                lv_label_set_text(autonNameLabel, "Far Not Match Loader Auton");
+                autonNameForBrain = "Far Not Match Loader Auton";
                 break;
             case 5:
-	            controller.print(0, 0, "%i: SkillsAuton", autonState);
-                lv_label_set_text(autonNameLabel, "Skills Auton");
+                autonNameForBrain = "Skills Auton";
                 break;
             case 6:
-	            controller.print(0, 0, "%i: TestAuton", autonState);
-                lv_label_set_text(autonNameLabel, "Test Auton");
+                autonNameForBrain = "Test Auton";
                 break;
             default:
-	            controller.print(0, 0, "%i: TestAuton", autonState);
+                autonNameForBrain = "Test Auton";
                 break;
-        }
-
+    }
 }
 
-void runAuton(int autonState){
+void getAutonNameForController(){
+    switch (autonState) {
+            case 1:
+                autonNameForController = "CloseML";
+                break;
+            case 2:
+                autonNameForController = "CloseNotML";
+                break;
+            case 3:
+                autonNameForController = "FarML";
+                break;
+            case 4:
+                autonNameForController = "FarNotML";
+                break;
+            case 5:
+                autonNameForController = "SkillsAuton";
+                break;
+            case 6:
+                autonNameForController = "TestAuton";
+                break;
+            default:
+                autonNameForController = "TestAuton";
+                break;
+    }
+}
+
+void setAutonNameForBrain(){
+    getAutonNameForBrain();
+    lv_label_set_text(autonNameLabel, autonNameForBrain.c_str());
+}
+
+void setAutonNameOnController(){
+    controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
+    pros::delay(CONTROLLER_PRINT_DELAY);
+
+    getAutonNameForController();
+    controller.print(0, 0, "%i: %s", autonState, autonNameForController);
+}
+
+void runAuton(){
 	switch (autonState) {
 		case 1:
 			closeML();
@@ -140,7 +166,8 @@ static void btn_event_cb(lv_event_t * e) {
         bool isIncrementing = static_cast<bool>(id);
          
         changeAutonState(isIncrementing);
-        printAutonNameOnController(autonState);
+        setAutonNameForBrain();
+        setAutonNameOnController();
 
         // CAST void* TO lv_obj_t* TO FIX ERROR
         lv_obj_t * btn = (lv_obj_t *)lv_event_get_target(e);

@@ -20,20 +20,29 @@ void closeNotML() {
     togglerMotorGroup.move(0);
 
     //MOVE AWAY FROM TOGGLER
-    chassis.moveToPoint(0, -13.7, 250, {.forwards = false}, false);
+    chassis.moveToPoint(0, -9.5, 250, {.forwards = false}, false);
 
     //ROTATE TO ALIGN WITH GOAL WHILE RAISING LIFT
     liftMotorGroup.move_absolute(180, 0.5 * MAX_VOLTAGE);
-    chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000, {}, false);
+    chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000, {.maxSpeed = 0.55 * MAX_VOLTAGE}, false);
 
     //MOVE TO GOAL
-    translate(18.15, 1000, {.maxSpeed = 0.33 * MAX_VOLTAGE}, false); // 18 
+    translate(17.5, 1000, {.maxSpeed = 0.33 * MAX_VOLTAGE}, false); // 18 
     chassis.waitUntilDone();
 
     //SCORE ON GOAL
     liftMotorGroup.move_absolute(0, 0.5 * MAX_VOLTAGE);
-    pros:pros::delay(500);
+    pros::delay(500);
     clawMotor.move(MAX_VOLTAGE);
+    pros::delay(250);
+
+    //BACK AWAY FROM GOAL
+    translate(-3, 1000, {}, false);
+
+    //ALIGN TO GRAB SECOND PIN
+    chassis.swingToHeading(39, lemlib::DriveSide::RIGHT, 1000, {}, false);
+    clawMotor.move(-MAX_VOLTAGE);
+    translate(22, 1000, {.maxSpeed = 0.5 * MAX_VOLTAGE}, false);
 }
 
 
