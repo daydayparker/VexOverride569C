@@ -1,7 +1,6 @@
 #include "subsystem_headers/drive.hpp"
-#include "lemlib/chassis/chassis.hpp"
-#include "lemlib/pose.hpp"
 #include "subsystem_headers/globals.hpp"
+#include "lemlib/pose.hpp"
 #include <cmath>
 #include <math.h>
 
@@ -12,22 +11,16 @@ void setDriveByDriver() {
     chassis.tank(leftJoystickValue, rightJoystickValue);
 }
 
-void translate(float displacement, int timeout){
+void translate(float displacement, int timeout, lemlib::MoveToPointParams parameters, bool async){
     lemlib::Pose pose = chassis.getPose();
-    lemlib::MoveToPointParams parameters;
 
-    if (displacement > 0) {
-        parameters = {.forwards = true};
-    }
-    else {
-        parameters = {.forwards = false};
-    }
+    parameters.forwards = (displacement > 0);
 
-    float angleInRadians = pose.theta * M_PI / 180.0 + M_PI / 2.0;
+    float angleInRadians = -1.0 * pose.theta * (M_PI / 180.0) + (M_PI / 2.0);
     float targetX = pose.x + displacement * std::cos(angleInRadians);
     float targetY = pose.y + displacement * std::sin(angleInRadians);
 
-    controller.print(0, 0, "(%f, %f)", targetX, targetY);
+    //controller.print(0, 0, "(%f, %f); (%f, %f)", pose.x, pose.y, targetX, targetY);
 
-    chassis.moveToPose(targetX, targetY, pose.theta, timeout);
+    chassis.moveToPoint(targetX, targetY, timeout, parameters);
 }

@@ -6,7 +6,7 @@
 #include "pros/rtos.hpp"
 
 void closeML() {
- 
+
 }
 void closeNotML() {
     //SET ORIGIN OF CHASSIS
@@ -21,14 +21,11 @@ void closeNotML() {
     chassis.moveToPoint(0, -6.5, 250, {.forwards = false}, false);
 
     //ROTATE TO ALIGN WITH GOAL WHILE RAISING LIFT
-    chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000);
     liftMotorGroup.move_absolute(180, 0.5* MAX_VOLTAGE);
+    chassis.swingToHeading(90, lemlib::DriveSide::LEFT, 1000, {}, false);
 
     //ALIGN WITH GOAL
-    chassis.moveToPoint(8, 8, 1000, {}, true); //(8, 12)
-
-    //SCORE
-    clawMotor.move(-MAX_VOLTAGE);
+    translate(10, 1000, {}, false);
 }
 
 
@@ -49,5 +46,12 @@ void testAuton() {
     chassis.setPose(0, 0, 0);
 
     //MOVE FORWARDS
-    translate(12, 1000);
+    translate(10, 1000, {}, false);
+    chassis.turnToHeading(-90, 1000, {}, false);
+    translate(10, 1000, {}, false);
+    chassis.turnToHeading(-180, 1000, {}, false);
+    translate(10, 1000, {}, false);
+    chassis.turnToHeading(-270, 1000, {}, false);
+    translate(10, 1000, {}, false);
+    chassis.turnToHeading(-360, 1000, {}, false);
 }
