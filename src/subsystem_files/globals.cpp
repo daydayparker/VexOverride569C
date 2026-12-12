@@ -68,9 +68,9 @@ lemlib::ControllerSettings lateralController(16,
                                               0,
                                               0
 );
-lemlib::ControllerSettings angularController(3,
+lemlib::ControllerSettings angularController(4, // 4
                                               0,
-                                              22, //20
+                                              24, //25
                                               0,
                                               0,
                                               0,

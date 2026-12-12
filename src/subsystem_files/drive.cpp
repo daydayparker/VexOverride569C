@@ -20,7 +20,5 @@ void translate(float displacement, int timeout, lemlib::MoveToPointParams parame
     float targetX = pose.x + displacement * std::cos(angleInRadians);
     float targetY = pose.y + displacement * std::sin(angleInRadians);
 
-    //controller.print(0, 0, "(%f, %f); (%f, %f)", pose.x, pose.y, targetX, targetY);
-
     chassis.moveToPoint(targetX, targetY, timeout, parameters);
 }

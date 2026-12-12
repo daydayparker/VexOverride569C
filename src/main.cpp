@@ -51,7 +51,7 @@ void autonomous() {
 	pros::delay(CONTROLLER_PRINT_DELAY);
 	controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
 	pros::delay(CONTROLLER_PRINT_DELAY);
-	controller.print(0, 0, "By: %s", "daydayparker");
+	//controller.print(0, 0, "By: %s", "daydayparker");
 
 }
 
