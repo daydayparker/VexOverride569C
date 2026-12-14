@@ -8,13 +8,14 @@
 #include "subsystem_headers/globals.hpp"
 #include "subsystem_headers/image.hpp"
 #include "subsystem_headers/lift.hpp"
-#include "subsystem_headers/states.hpp"
 #include "subsystem_headers/testing.hpp"
 #include "subsystem_headers/toggler.hpp"
+#include "subsystem_headers/voltage_controller.hpp"
 
 //TO-DO LIST
 /*
 ASK HENRY WHAT DEADZONE HE WANTS
+FIGURE OUT HOW TO GET RID OF SOME GLOBAL VARIABLES
 FIX MACROS SETUP WHERE THEY CAN BE CANCELLED
 GIFS
 IMAGES THROUGH AN SD CARD
@@ -29,7 +30,7 @@ void initialize() {
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 	clawMotor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
 	liftMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
-	togglerMotorGroup.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);
+	togglerMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD);
 
 	clawMotor.tare_position();
 	liftMotorGroup.tare_position_all();
@@ -47,26 +48,20 @@ void competition_initialize() {
 
 void autonomous() {
 	runAuton();
-
-	pros::delay(CONTROLLER_PRINT_DELAY);
-	controller.print(0, 0, CLEAR_CONTROLLER_SCREEN_STRING);
-	pros::delay(CONTROLLER_PRINT_DELAY);
-	//controller.print(0, 0, "By: %s", "daydayparker");
-
 }
 
 void opcontrol() {
-	PrintConfiguration horizontalRotationSensorConfiguration = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
-
-    //pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
-
+	controller.print(0, 0, "By: %s", "daydayparker");
 	display_img_from_c_array();
+	PrintConfiguration horizontalRotationSensorConfiguration = {0, "HRS: %d", []() { return horizontalRotationSensor.get_position(); }};
+    //pros::Task printHorizontalRotationSensorValueTask(printValue, &horizontalRotationSensorConfiguration);
 
 	allDriveMotorGroup.set_brake_mode_all(pros::E_MOTOR_BRAKE_COAST);
 	
 	pros::Task clawTask(clawLoop);
 	pros::Task liftTask(liftLoop);
 	pros::Task togglerTask(togglerLoop);
+	pros::Task voltageControllerTask(voltageControllerLoop);
 
 	while (true) {
 		setDriveByDriver();

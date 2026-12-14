@@ -1,12 +1,13 @@
 #include "subsystem_headers/drive.hpp"
 #include "subsystem_headers/globals.hpp"
+#include "subsystem_headers/voltage_controller.hpp"
 #include "lemlib/pose.hpp"
 #include <cmath>
 #include <math.h>
 
 void setDriveByDriver() {
-    int leftJoystickValue = controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
-    int rightJoystickValue = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
+    int leftJoystickValue = getVoltageMultiplier() * controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
+    int rightJoystickValue = getVoltageMultiplier() * controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
 
     chassis.tank(leftJoystickValue, rightJoystickValue);
 }
