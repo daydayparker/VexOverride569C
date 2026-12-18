@@ -4,44 +4,42 @@
 
 void clawLoop(void*) {
     while (true) {
-        if (!macroRunning) {
-            if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-                if (clawState == 0) {
-                    clawState = 2;
-                }
-                else {
-                    clawState = 0;
-                }
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
+            if (clawState == 0) {
+                clawState = 2;
             }
-            else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-                if (clawState == 1) {
-                    clawState = 2;
-                }
-                else {
-                    clawState = 1;
-                }
+            else {
+                clawState = 0;
             }
- 
-            switch (clawState) {
-            //TAKE IN CUPS AND PINS: TOGGLE
-            case 0:
-                clawMotor.move(MAX_VOLTAGE);
-                break;
-            //RELEASE CUPS AND PINS: TOGGLE
-            case 1:
-                clawMotor.move(-MAX_VOLTAGE);
-                break;
-            //STOP CLAW MOTOR
-            case 2:
-                clawMotor.move(0);
-                break;
-            //STOP CLAW MOTOR
-            default:
-                clawMotor.move(0); 
-                break;  
+        }
+        else if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
+            if (clawState == 1) {
+                clawState = 2;
+            }
+            else {
+                clawState = 1;
             }
         }
 
-        pros::delay(LOOP_DURATION);
-    } 
-}
+        switch (clawState) {
+        //TAKE IN CUPS AND PINS: TOGGLE
+        case 0:
+            clawMotor.move(MAX_VOLTAGE);
+            break;
+        //RELEASE CUPS AND PINS: TOGGLE
+        case 1:
+            clawMotor.move(-MAX_VOLTAGE);
+            break;
+        //STOP CLAW MOTOR
+        case 2:
+            clawMotor.move(0);
+            break;
+        //STOP CLAW MOTOR
+        default:
+            clawMotor.move(0); 
+            break;  
+        }
+    }
+
+    pros::delay(LOOP_DURATION);
+} 
